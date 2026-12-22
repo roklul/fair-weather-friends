@@ -10,6 +10,7 @@ import LanguageSwitcher from '../../components/LanguageSwitcher';
 export default function CopyrightPage() {
   const { currentLang = 'zh-TW' } = useLanguage() || {};
   const c = COPYRIGHT_DATA[currentLang] || COPYRIGHT_DATA['zh-TW'];
+  const L = (zh, en, ja) => (currentLang === 'en' ? en : currentLang === 'ja' ? ja : zh);
 
   const scrollToTop = () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -26,7 +27,7 @@ export default function CopyrightPage() {
               <WineMeatBrandLogo className="w-8 h-8 shadow-xs transition-transform group-hover:scale-105" />
               <div className="flex flex-col">
                 <span className="font-serif font-bold text-base sm:text-lg text-charcoal group-hover:text-beef-burgundy transition-colors leading-tight">
-                  酒肉朋友
+                  {L('酒肉朋友', 'Fair-Weather Friends', '酒肉友達')}
                 </span>
                 <span className="text-[10px] font-mono text-charcoal-muted tracking-widest uppercase">
                   LEGAL & IP
@@ -42,7 +43,7 @@ export default function CopyrightPage() {
             >
               <ArrowLeft className="w-3.5 h-3.5" />
               <span className="hidden sm:inline">{c.backToHome}</span>
-              <span className="sm:hidden">首頁</span>
+              <span className="sm:hidden">{L('首頁', 'Home', 'ホーム')}</span>
             </Link>
 
             <Link
@@ -50,7 +51,7 @@ export default function CopyrightPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium text-amber-900 bg-amber-100/80 hover:bg-amber-200 transition-all border border-amber-300/80"
             >
               <span className="hidden sm:inline">{c.backToEtiquette}</span>
-              <span className="sm:hidden">禮儀</span>
+              <span className="sm:hidden">{L('禮儀', 'Etiquette', 'マナー')}</span>
             </Link>
 
             <LanguageSwitcher />
@@ -168,7 +169,7 @@ export default function CopyrightPage() {
                 className="p-6 rounded-2xl bg-parchment-50 border border-parchment-300 shadow-xs space-y-2.5 hover:border-beef-burgundy/40 transition-all"
               >
                 <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold font-mono">
-                  優勢 0{idx + 1}
+                  {L('優勢', 'Advantage', '強み')} 0{idx + 1}
                 </div>
                 <h3 className="font-serif font-bold text-base text-charcoal">
                   {adv.title}
@@ -213,10 +214,10 @@ export default function CopyrightPage() {
             <WineMeatBrandLogo className="w-8 h-8 shrink-0" />
             <div>
               <div className="font-serif font-bold text-sm text-white">
-                酒肉朋友 Fair-Weather Friends
+                {L('酒肉朋友', '', '酒肉友達')} Fair-Weather Friends
               </div>
               <div className="text-[11px] text-parchment-400">
-                100% 自主研發 SVG 向量圖譜 · 嚴格落實數位知識產權保護
+                {L('100% 自主研發 SVG 向量圖譜 · 嚴格落實數位知識產權保護', '100% original SVG vector diagrams · Strict digital IP protection', '100%オリジナルSVGベクター図 · デジタル知的財産を厳格に保護')}
               </div>
             </div>
           </div>
@@ -227,7 +228,7 @@ export default function CopyrightPage() {
               className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-charcoal-light hover:bg-charcoal-muted text-white text-xs transition-colors"
             >
               <ArrowUp className="w-3.5 h-3.5" />
-              <span>回到頂部</span>
+              <span>{L('回到頂部', 'Back to top', 'トップへ戻る')}</span>
             </button>
           </div>
         </div>

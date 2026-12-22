@@ -29,6 +29,8 @@ function AiSommelierInner() {
       backHome: '返回肉品侍酒圖鑑',
       etiquette: '🍽️ 餐桌禮儀指南',
       copyright: '版權聲明',
+      homeShort: '首頁',
+      footerNote: '嚴格遵循未成年護欄 · 支援自備 API Key (BYOK) · 金鑰不於伺服器留存',
     },
     'en': {
       title: 'AI Sommelier Studio',
@@ -36,6 +38,8 @@ function AiSommelierInner() {
       backHome: 'Back to Meat Guide',
       etiquette: '🍽️ Dining Etiquette',
       copyright: 'Copyright Policy',
+      homeShort: 'Home',
+      footerNote: 'Strict minors guardrail · Bring your own API key (BYOK) · Key never stored on the server',
     },
     'ja': {
       title: 'AI ソムリエ専用スタジオ',
@@ -43,6 +47,8 @@ function AiSommelierInner() {
       backHome: '肉とワイン図鑑へ戻る',
       etiquette: '🍽️ テーブルマナー',
       copyright: '著作権について',
+      homeShort: 'ホーム',
+      footerNote: '未成年保護を徹底 · APIキー持ち込み(BYOK)対応 · キーはサーバーに保存しません',
     }
   }[currentLang] || {
     title: 'AI 侍酒師工作台',
@@ -50,6 +56,8 @@ function AiSommelierInner() {
     backHome: '返回肉品侍酒圖鑑',
     etiquette: '🍽️ 餐桌禮儀指南',
     copyright: '版權聲明',
+    homeShort: '首頁',
+    footerNote: '嚴格遵循未成年護欄 · 支援自備 API Key (BYOK) · 金鑰不於伺服器留存',
   };
 
   return (
@@ -84,7 +92,7 @@ function AiSommelierInner() {
             >
               <ArrowLeft className="w-3.5 h-3.5 text-beef-burgundy" />
               <span className="hidden sm:inline">{navLabels.backHome}</span>
-              <span className="sm:hidden">首頁</span>
+              <span className="sm:hidden">{navLabels.homeShort}</span>
             </Link>
 
             <Link
@@ -119,7 +127,7 @@ function AiSommelierInner() {
                 {t.brandName} · {navLabels.title}
               </div>
               <div className="text-[11px] text-parchment-400">
-                嚴格遵循未成年護欄 · 支援自備 API Key (BYOK) · 零儲存隱私安全
+                {navLabels.footerNote}
               </div>
             </div>
           </div>

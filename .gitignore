@@ -12,6 +12,11 @@ dist
 dist-ssr
 *.local
 
+# Environment secrets
+.env
+.env.*
+!.env.example
+
 # Next.js build output
 .next
 out
@@ -29,3 +34,4 @@ out
 *.njsproj
 *.sln
 *.sw?
+test-results/

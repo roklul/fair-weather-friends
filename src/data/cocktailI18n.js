@@ -1098,6 +1098,24 @@ export const COCKTAILS_I18N = {
 };
 
 // 輔助函式：取得在地化調酒物件
+// 酒精濃度描述（資料層為中文，於此依語言轉換；數值 ABV 保持不變）
+const ALCOHOL_LEVEL_LABELS = {
+  '中等': { en: 'Medium', ja: '中程度' },
+  '輕盈': { en: 'Light', ja: 'ライト' },
+  '高結構': { en: 'Full-structured', ja: 'しっかり重め' },
+  '重酒體': { en: 'Full-bodied', ja: 'ヘビー' },
+  '中等偏高': { en: 'Medium-high', ja: 'やや強め' },
+  '中高酒體': { en: 'Medium-high body', ja: 'やや強め' },
+};
+
+function localizeAlcoholLevel(text, lang) {
+  if (!text || lang === 'zh-TW') return text;
+  const m = text.match(/^(\S+?)\s*\(約\s*([^)]+)\)$/);
+  const label = m && ALCOHOL_LEVEL_LABELS[m[1]]?.[lang];
+  if (!label) return text;
+  return lang === 'ja' ? `${label}（約 ${m[2]}）` : `${label} (approx. ${m[2]})`;
+}
+
 export function getLocalizedCocktail(cocktail, currentLang = 'zh-TW') {
   if (!cocktail) return null;
   const langKey = ['en', 'ja'].includes(currentLang) ? currentLang : 'zh-TW';
@@ -1106,6 +1124,7 @@ export function getLocalizedCocktail(cocktail, currentLang = 'zh-TW') {
 
   return {
     ...cocktail,
+    alcoholLevel: localizeAlcoholLevel(cocktail.alcoholLevel, langKey),
     name: loc.name || cocktail.name,
     baseSpirit: loc.baseSpirit || cocktail.baseSpirit,
     tagline: loc.tagline || cocktail.tagline,

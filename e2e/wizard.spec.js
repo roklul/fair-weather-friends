@@ -25,7 +25,7 @@ test.describe('酒肉朋友 - 核心流程與受控展示邊界驗證 E2E Tests'
     await detailBtn.click();
 
     // 驗證彈窗正常顯示且包含關閉按鈕
-    const closeBtn = page.getByRole('button', { name: '關閉視窗' });
+    const closeBtn = page.getByRole('button', { name: '關閉', exact: true }).first();
     await expect(closeBtn).toBeVisible();
     await closeBtn.click();
   });

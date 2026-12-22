@@ -26,6 +26,7 @@ export const getBeefCutId = (primalId, idx, name) => {
   if (n.includes('前胸') || n.includes('牛腩') || n.includes('brisket') || n.includes('ブリスケット')) return 'brisket-cut';
   if (n.includes('牛五花') || n.includes('short plate') || n.includes('牛バラ') || n.includes('カルビ')) return 'short-plate-cut';
   if (n.includes('腹脇') || n.includes('flank') || n.includes('フランク') || n.includes('ささみ')) return 'flank-cut';
+  // 注意：日文「ささみ」在牛肉脈絡指フランク（flank，笹肉），與雞里肌（鶏のささみ）是不同部位
   if (n.includes('腱') || n.includes('shank') || n.includes('スネ')) return 'beef-shank';
   if (n.includes('臀肉') || n.includes('round') || n.includes('モモ')) return 'round-rump';
   return null;

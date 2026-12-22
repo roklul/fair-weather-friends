@@ -4,6 +4,7 @@ import React from 'react';
 import { Utensils } from '../Icons';
 
 export default function WesternDiningGuide({ data }) {
+  const ui = data.ui || {};
   const { westernFlow } = data;
 
   return (
@@ -33,7 +34,7 @@ export default function WesternDiningGuide({ data }) {
             {westernFlow.signalsTitle}
           </h3>
           <p className="text-xs text-charcoal-muted mt-1">
-            西餐中刀叉在盤中的擺放角度是與侍者溝通的國際無聲語言：
+            {ui.cutleryIntro}
           </p>
         </div>
 
@@ -61,7 +62,7 @@ export default function WesternDiningGuide({ data }) {
                   {westernFlow.signals[0]?.name}
                 </h4>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-amber-100 text-amber-900">
-                  八字形
+                  {ui.signalTags?.[0]}
                 </span>
               </div>
               <p className="text-xs text-charcoal-light leading-relaxed font-sans">
@@ -92,7 +93,7 @@ export default function WesternDiningGuide({ data }) {
                   {westernFlow.signals[1]?.name}
                 </h4>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-900">
-                  並列平行
+                  {ui.signalTags?.[1]}
                 </span>
               </div>
               <p className="text-xs text-charcoal-light leading-relaxed font-sans">
@@ -121,7 +122,7 @@ export default function WesternDiningGuide({ data }) {
                   {westernFlow.signals[2]?.name}
                 </h4>
                 <span className="text-[10px] font-bold px-2 py-0.5 rounded bg-parchment-300 text-charcoal">
-                  十字交叉
+                  {ui.signalTags?.[2]}
                 </span>
               </div>
               <p className="text-xs text-charcoal-light leading-relaxed font-sans">
@@ -170,7 +171,7 @@ export default function WesternDiningGuide({ data }) {
           </div>
 
           <div className="mt-4 pt-3 border-t border-parchment-200 text-xs text-charcoal-muted">
-            🥖 <strong>麵包與調味提醒：</strong> 麵包用手撕成一口大小抹奶油；傳遞調味品時，鹽與胡椒始終成對一起傳遞。
+            🥖 <strong>{ui.breadLabel}</strong> {ui.breadText}
           </div>
         </div>
 

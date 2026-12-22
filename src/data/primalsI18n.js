@@ -146,15 +146,15 @@ export const PRIMALS_I18N = {
       positioning: 'Robust Beef Flavor · Fajitas & Stir-Fry Champion',
       description: 'Located in the lower rear abdomen. Distinct long grain with lean, intense beef flavor. Best sliced thinly against the grain after hot, fast cooking.',
       extendedCuts: ['Flank Steak', 'Skirt-style Flank', 'Stir-Fry Beef Strips'],
-      recommendedCooking: ['Mexican Beef Fajitas / Tacos', 'Asian Scallion Beef Stir-Fry', 'High-Heat Flash Grilling'],
+      recommendedCooking: ['Mexican Beef Fajitas / Tacos', 'Asian Scallion Beef Stir-Fry', 'High-Heat Flash Grilling', 'Satay-Sauce Beef Fried Noodles'],
       idealWine: ['Malbec', 'Tempranillo', 'Margarita Cocktail']
     },
     'ja': {
-      name: 'フランク (ささみ・腹脅部)',
+      name: 'フランク (ささみ・腹脇部)',
       positioning: '赤身の濃い旨味 · タコスや中華強火炒めの定番',
       description: '下腹部の筋肉。太い繊維が走る赤身肉で、脂質は控えめですが濃厚なコクがあり、繊維を断ち切るように薄切りにして強火調理します。',
       extendedCuts: ['フランクステーキ (Flank Steak)', '笹肉 (ささみ)', '牛細切り炒め用肉'],
-      recommendedCooking: ['メキシカンタコス (Fajitas)', 'ネギと牛肉の中華強火炒め', 'サッと炙り焼き'],
+      recommendedCooking: ['メキシカンタコス (Fajitas)', 'ネギと牛肉の中華強火炒め', 'サッと炙り焼き', '沙茶ソース牛肉の炒め麺'],
       idealWine: ['マルベック (Malbec)', 'テンプラニーリョ', 'マルガリータカクテル']
     }
   },
@@ -198,7 +198,7 @@ export const PRIMALS_I18N = {
       positioning: 'Rich Collagen Tendons · Braised Osso Buco Star',
       description: 'Located in the lower fore and hind legs. Dense collagen tendons weave through muscular fibers, melting into gelatinous silkiness during long braising.',
       extendedCuts: ['Beef Shank Tender', 'Heel Muscle (Golden Shank)', 'Bone-in Cross-cut Shank (Osso Buco)'],
-      recommendedCooking: ['Taiwanese Braised Beef Noodle Soup', 'Chilled Spiced Beef Shank', 'Milanese Osso Buco Stew'],
+      recommendedCooking: ['Taiwanese Braised Beef Noodle Soup', 'Chilled Spiced Beef Shank', 'Milanese Osso Buco Stew', 'Clear Braised Beef Shank Soup'],
       idealWine: ['Taiwan Aged Shaoxing Wine', 'Barolo', 'Côtes du Rhône']
     },
     'ja': {
@@ -206,7 +206,7 @@ export const PRIMALS_I18N = {
       positioning: 'コラーゲンとゼラチン質の宝庫 · 煮込みとオッソブーコ',
       description: '牛の前脚・後脚のふくらはぎ。網目状に美しいスジ（結合組織）が入り組んでおり、じっくり煮込むことで極上のトロトロ食感に仕上がります。',
       extendedCuts: ['牛スネ芯 (Shank Tender)', '牛スジ・スネ肉スライス', '骨付きスネ肉 (オッソブーコ用)'],
-      recommendedCooking: ['台湾風牛肉麺（半筋半肉）', '中華風牛スネの冷製スパイス煮', 'ミラノ風オッソブーコ煮込み'],
+      recommendedCooking: ['台湾風牛肉麺（半筋半肉）', '中華風牛スネの冷製スパイス煮', 'ミラノ風オッソブーコ煮込み', '牛スネの澄ましスープ'],
       idealWine: ['台湾陳年特級紹興酒', 'バローロ (Barolo)', 'コート・デュ・ローヌ']
     }
   },
@@ -252,7 +252,7 @@ export const PRIMALS_I18N = {
       positioning: 'Firm Grain · King of Classic Tonkatsu',
       description: 'Located along the upper back. Lean, clean muscular structure with balanced tenderness, perfect for high-heat cutlets and chops.',
       extendedCuts: ['Boneless Pork Loin Chops', 'Bone-in Pork Chop', 'Loin Shabu Slices'],
-      recommendedCooking: ['Japanese Crispy Tonkatsu', 'Pan-Seared Loin Chop', 'Scallion Pork Stir-Fry'],
+      recommendedCooking: ['Japanese Crispy Tonkatsu', 'Pan-Seared Loin Chop', 'Scallion Pork Stir-Fry', 'Marinated Roasted Pork Chops'],
       idealWine: ['Unoaked Chardonnay', 'Pinot Noir', 'Pinot Gris']
     },
     'ja': {
@@ -260,7 +260,7 @@ export const PRIMALS_I18N = {
       positioning: 'キメ細やかな赤身 · 王道とんかつの主役',
       description: '豚の背中の中央部分。適度な弾力と上品な赤身の旨味があり、外側に程よい脂身をまとっています。高温短時間のカツやソテーに最適。',
       extendedCuts: ['豚ロースとんかつ用', '骨付きポークチョップ', 'ロース薄切りスライス'],
-      recommendedCooking: ['極上ロースとんかつ', '厚切りポークソテー', '豚肉とネギの炒め物'],
+      recommendedCooking: ['極上ロースとんかつ', '厚切りポークソテー', '豚肉とネギの炒め物', 'マリネして焼くポークチョップ'],
       idealWine: ['ステンレスタンク熟成シャルドネ', 'ピノ・ノワール', 'ピノ・グリ']
     }
   },
@@ -278,7 +278,7 @@ export const PRIMALS_I18N = {
       positioning: 'Most Tender Pork Cut · Ultra Lean & Delicate',
       description: 'Located inside the lumbar backbone. The tenderest and leanest pork cut with virtually zero fat or tough gristle.',
       extendedCuts: ['Pork Tenderloin (Fillet)', 'Pork Medallions', 'Tenderloin Strips'],
-      recommendedCooking: ['Tenderloin Cutlet (Hire Katsu)', 'Sous-vide Sear', 'Fruit Glazed Pork Medallions'],
+      recommendedCooking: ['Tenderloin Cutlet (Hire Katsu)', 'Sous-vide Sear', 'Fruit Glazed Pork Medallions', 'Tenderloin Strips with Silky Egg'],
       idealWine: ['Pinot Noir', 'Beaujolais Gamay', 'Off-dry Riesling']
     },
     'ja': {
@@ -286,7 +286,7 @@ export const PRIMALS_I18N = {
       positioning: '全豚肉で最も柔らかい · 極上の赤身ヒレ肉',
       description: '背骨の内側に沿った希少部位。豚の筋肉の中で最も動かさないため、筋膜や脂質が極めて少なく、非常に柔らかい食感です。',
       extendedCuts: ['豚ヒレ肉 (Tenderloin)', 'ヒレカツ用厚切り', 'ヒレ一口カット'],
-      recommendedCooking: ['サクサク一口ヒレカツ', '低温調理ポークフィレソテー', 'フルーツソース添えロースト'],
+      recommendedCooking: ['サクサク一口ヒレカツ', '低温調理ポークフィレソテー', 'フルーツソース添えロースト', 'ヒレ肉のふんわり卵とじ'],
       idealWine: ['ピノ・ノワール', 'ガメイ (ボジョレー)', 'リースリング']
     }
   },
@@ -330,15 +330,15 @@ export const PRIMALS_I18N = {
       positioning: 'Flavorful Bone-in Meat · BBQ & Rib Stew King',
       description: 'Located along the rib cage. Interlocking layers of rich fat, meat, and bone marrow that release deep savory flavor during slow smoking or braising.',
       extendedCuts: ['Spare Ribs', 'St. Louis Cut Ribs', 'Baby Back Ribs', 'Pork Rib Soup Cubes'],
-      recommendedCooking: ['Slow-Smoked BBQ Ribs', 'Sweet & Sour Glazed Ribs', 'Herbal Pork Rib Soup'],
+      recommendedCooking: ['Slow-Smoked BBQ Ribs', 'Sweet & Sour Glazed Ribs', 'Herbal Pork Rib Soup', 'Wuxi-Style Braised Ribs'],
       idealWine: ['Zinfandel', 'Shiraz', 'Tempranillo']
     },
     'ja': {
       name: 'スペアリブ (肋排・骨付きカルビ)',
       positioning: '骨周りの濃厚な旨味 · スモークBBQと煮込みの王道',
       description: '胸から腹のあばら骨周辺。骨の周りに濃厚な脂と筋膜が絡み合い、加熱することで骨髄の旨味が染み出します。',
-      extendedCuts: ['骨付きスペアリブ', 'バックリブ (Baby Back)', '中華風スペアリブ煮込み用カット'],
-      recommendedCooking: ['アメリカンBBQスペアリブ', '甘酢スペアリブ', '薬膳スペアリブスープ'],
+      extendedCuts: ['骨付きスペアリブ', 'バックリブ (Baby Back)', '中華風スペアリブ煮込み用カット', 'スープ用ぶつ切りスペアリブ'],
+      recommendedCooking: ['アメリカンBBQスペアリブ', '甘酢スペアリブ', '薬膳スペアリブスープ', '無錫風の甘辛煮スペアリブ'],
       idealWine: ['ジンファンデル', 'シラーズ', 'テンプラニーリョ']
     }
   },
@@ -356,7 +356,7 @@ export const PRIMALS_I18N = {
       positioning: 'Crisp & Bouncy Texture · Rare Golden Six-Ounce Cut',
       description: 'Located around the pig neck and jowl. Includes the prized Matsusaka pork (pork neck fillet) with its signature crisp, springy texture and rich cheek collagen.',
       extendedCuts: ['Matsusaka Pork (Jowl Fillet)', 'Pork Cheek (Jowl)', 'Neck Meat'],
-      recommendedCooking: ['Salt & Pepper Pan-Seared Matsusaka', 'Sesame Oil Pork Neck', 'Thai Charcoal Grilled Neck'],
+      recommendedCooking: ['Salt & Pepper Pan-Seared Matsusaka', 'Sesame Oil Pork Neck', 'Thai Charcoal Grilled Neck', 'Blanched Pork Jowl Slices (Taiwanese Cold Cuts)'],
       idealWine: ['Brut Champagne', 'Sauvignon Blanc', 'Kinmen Kaoliang Liquor']
     },
     'ja': {
@@ -364,7 +364,7 @@ export const PRIMALS_I18N = {
       positioning: 'サクサクとした独特の歯ごたえ · 一頭からわずかの希少部位',
       description: '豚の首から頬にかけての部位。「松阪豚」とも称されるトントロは、霜降りの脂とコリコリとした独特の歯切れの良さが絶品です。',
       extendedCuts: ['トントロ・ネック (Jowl Fillet)', '豚頬肉・カシラ', '豚首肉'],
-      recommendedCooking: ['塩コショウ香ばしトントロ焼き', 'ごま油香るトントロ炒め', 'タイ風グリルポークネック'],
+      recommendedCooking: ['塩コショウ香ばしトントロ焼き', 'ごま油香るトントロ炒め', 'タイ風グリルポークネック', '茹でトントロの薄切り（台湾風）'],
       idealWine: ['辛口シャンパン (Brut Champagne)', 'ソーヴィニヨン・ブラン', '金門高粱酒・焼酎']
     }
   },
@@ -382,7 +382,7 @@ export const PRIMALS_I18N = {
       positioning: 'Rich in Gelatin & Skin · Braised Hock Champion',
       description: 'Located in the foreleg. Heavy muscular texture wrapped in thick, collagen-rich skin. The gold standard for Taiwanese braised pork knuckles and German eisbein.',
       extendedCuts: ['Front Picnic Shoulder', 'Pork Hock (Leg Knuckle)', 'Front Trotters'],
-      recommendedCooking: ['Taiwanese Braised Pork Knuckle', 'German Roasted Pork Hock (Schweinshaxe)', 'Slow-Simmered Broth'],
+      recommendedCooking: ['Taiwanese Braised Pork Knuckle', 'German Roasted Pork Hock (Schweinshaxe)', 'Slow-Simmered Broth', 'Home-Style Red-Braised Pork'],
       idealWine: ['Taiwan Aged Shaoxing Wine', 'Merlot', 'Taiwan Gold Medal Beer']
     },
     'ja': {
@@ -390,7 +390,7 @@ export const PRIMALS_I18N = {
       positioning: 'ゼラチン質たっぷり · 煮込み豚足と角煮の極み',
       description: '豚の前脚部位。運動量が多く赤身がしっかりしており、表面をコラーゲンたっぷりの厚い皮と筋膜が包んでいます。じっくり煮込む料理に最適。',
       extendedCuts: ['前ウデ肉', '豚スネ肉・スネブロック (腿庫)', '前豚足'],
-      recommendedCooking: ['台湾萬巒風煮込み豚足', 'ドイツ風シュバイネハクセ', '豚骨スープ'],
+      recommendedCooking: ['台湾萬巒風煮込み豚足', 'ドイツ風シュバイネハクセ', '豚骨スープ', '家庭風の豚の角煮（紅焼肉）'],
       idealWine: ['台湾陳年特級紹興酒', 'メルロー', '台湾金牌ビール']
     }
   },
@@ -408,7 +408,7 @@ export const PRIMALS_I18N = {
       positioning: 'High Lean Ratio · Foundation of Prosciutto & Meatballs',
       description: 'Located in the rear hind leg and rump. Large muscle blocks with low fat content, prized for curing prosciutto, ham, and crafting juicy meatballs.',
       extendedCuts: ['Ham Lean Blocks', 'Minced Pork Leg', 'Hind Trotters', 'Cured Ham'],
-      recommendedCooking: ['Artisanal Pork Jerky', 'Handmade Taiwanese Meatballs', 'Peanut & Trotter Collagen Broth'],
+      recommendedCooking: ['Artisanal Pork Jerky', 'Handmade Taiwanese Meatballs', 'Peanut & Trotter Collagen Broth', 'Jinhua Ham & Old Hen Slow-Cooked Soup'],
       idealWine: ['Chianti', 'Barbera', 'Taiwan 18-Day Draft Beer']
     },
     'ja': {
@@ -416,7 +416,7 @@ export const PRIMALS_I18N = {
       positioning: '高タンパク低脂質 · 生ハムや手作り肉団子のベース',
       description: '豚の後ろ脚とお尻。脂肪が少なくキメの整った赤身肉で、生ハム（プロシュート）や金華ハム、プリプリの手作り肉団子の原料として使われます。',
       extendedCuts: ['豚モモ赤身ブロック', '豚モモ挽肉', '後豚足 (コラーゲン)', '熟成生ハム用原木'],
-      recommendedCooking: ['自家製ポークジャーキー', '手作り肉団子・つみれ', '落花生と豚足のコラーゲンスープ'],
+      recommendedCooking: ['自家製ポークジャーキー', '手作り肉団子・つみれ', '落花生と豚足のコラーゲンスープ', '金華ハムと老鶏の長時間スープ'],
       idealWine: ['キャンティ (Chianti)', 'バルベーラ (Barbera)', '台湾18天生ビール']
     }
   },
@@ -434,7 +434,7 @@ export const PRIMALS_I18N = {
       positioning: 'High Lean Ratio · Foundation of Prosciutto & Meatballs',
       description: 'Located in the rear hind leg and rump. Large muscle blocks with low fat content, prized for curing prosciutto, ham, and crafting juicy meatballs.',
       extendedCuts: ['Ham Lean Blocks', 'Minced Pork Leg', 'Hind Trotters', 'Cured Ham'],
-      recommendedCooking: ['Artisanal Pork Jerky', 'Handmade Taiwanese Meatballs', 'Peanut & Trotter Collagen Broth'],
+      recommendedCooking: ['Artisanal Pork Jerky', 'Handmade Taiwanese Meatballs', 'Peanut & Trotter Collagen Broth', 'Jinhua Ham & Old Hen Slow-Cooked Soup'],
       idealWine: ['Chianti', 'Barbera', 'Taiwan 18-Day Draft Beer']
     },
     'ja': {
@@ -442,7 +442,7 @@ export const PRIMALS_I18N = {
       positioning: '高タンパク低脂質 · 生ハムや手作り肉団子のベース',
       description: '豚の後ろ脚とお尻。脂肪が少なくキメの整った赤身肉で、生ハム（プロシュート）や金華ハム、プリプリの手作り肉団子の原料として使われます。',
       extendedCuts: ['豚モモ赤身ブロック', '豚モモ挽肉', '後豚足 (コラーゲン)', '熟成生ハム用原木'],
-      recommendedCooking: ['自家製ポークジャーキー', '手作り肉団子・つみれ', '落花生と豚足のコラーゲンスープ'],
+      recommendedCooking: ['自家製ポークジャーキー', '手作り肉団子・つみれ', '落花生と豚足のコラーゲンスープ', '金華ハムと老鶏の長時間スープ'],
       idealWine: ['キャンティ (Chianti)', 'バルベーラ (Barbera)', '台湾18天生ビール']
     }
   },
@@ -462,7 +462,7 @@ export const PRIMALS_I18N = {
       positioning: 'Rich Collagen & DHA · King of Claypot Fish Stews',
       description: 'Contains cheek medallions, eye sockets (DHA rich), and cartilaginous collagen that melt into a luscious, velvety broth during simmering.',
       extendedCuts: ['Bighead Carp Head', 'Salmon Split Head', 'Grouper Head Chunks', 'Collagen Bone Chunks'],
-      recommendedCooking: ['Taiwanese Claypot Fish Head Stew', 'Steamed Fish Head with Fermented Chili', 'Salmon Head Miso Soup'],
+      recommendedCooking: ['Taiwanese Claypot Fish Head Stew', 'Steamed Fish Head with Fermented Chili', 'Salmon Head Miso Soup', 'Cantonese Ginger-Scallion Steamed Fish Head'],
       idealWine: ['Kinmen 58 Kaoliang', 'Puli Shaoxing Wine', 'Nama Sake']
     },
     'ja': {
@@ -488,7 +488,7 @@ export const PRIMALS_I18N = {
       positioning: 'Crispy Skin, Rich Fat & Collagen · Izakaya Favorite',
       description: 'Located behind the gills around the pectoral fins. Dense active muscle combined with rich fat pockets that crisp up gorgeously over charcoal.',
       extendedCuts: ['Salmon Collar', 'Yellowtail Collar (Hamachi Kama)', 'Sea Bass Collar', 'Grouper Collar'],
-      recommendedCooking: ['Izakaya Salt-Grilled Kama', 'Charcoal Tare Glaze', 'Crispy Air-Fried Collar'],
+      recommendedCooking: ['Izakaya Salt-Grilled Kama', 'Charcoal Tare Glaze', 'Crispy Air-Fried Collar', 'Pickled Mustard Greens Fish Collar Hotpot'],
       idealWine: ['Taiwan 18-Day Draft Beer', 'Dry Ginjo Sake', 'Whiskey Highball']
     },
     'ja': {
@@ -496,7 +496,7 @@ export const PRIMALS_I18N = {
       positioning: 'パリパリの皮とジューシーな脂 · 居酒屋の絶品おつまみ',
       description: 'エラの後ろから胸ビレ周辺的部位。よく動かす筋肉とたっぷりのコラーゲン、良質な魚脂が詰まっており、塩焼きにすると最高です。',
       extendedCuts: ['サーモンカマ', 'ブリ・カンパチカマ (Hamachi Kama)', 'スズキのカマ', 'ハタのカマ'],
-      recommendedCooking: ['居酒屋風カマの塩焼き', '照り焼き・タレ焼き', 'サクサクノンフライヤー焼き'],
+      recommendedCooking: ['居酒屋風カマの塩焼き', '照り焼き・タレ焼き', 'サクサクノンフライヤー焼き', '高菜と魚のカマ鍋'],
       idealWine: ['台湾18天生ビール', '辛口吟醸酒', 'ウイスキーハイボール']
     }
   },
@@ -514,7 +514,7 @@ export const PRIMALS_I18N = {
       positioning: 'Firm Texture · Low Fat & Boneless · Pan-Sear Star',
       description: 'Thick muscular loins along the upper spine. Tight, refined flake with clean flavor, ideal for delicate steaming and crispy skin pan-searing.',
       extendedCuts: ['Salmon Loin Fillet', 'Sea Bass Supreme Fillet', 'Grouper Fillet', 'Tuna Akami Steak'],
-      recommendedCooking: ['Crispy Skin Pan-Sear with Herb Butter', 'Steamed Fillet with Ginger & Scallions', 'Miso Saikyo-yaki'],
+      recommendedCooking: ['Crispy Skin Pan-Sear with Herb Butter', 'Steamed Fillet with Ginger & Scallions', 'Miso Saikyo-yaki', 'Low-Temp Slow-Roasted Fillet'],
       idealWine: ['Sauvignon Blanc', 'Pinot Grigio', 'Junmai Ginjo Sake']
     },
     'ja': {
@@ -618,7 +618,7 @@ export const PRIMALS_I18N = {
       positioning: 'High Connective Muscle · Slow Braise & Fish Skin Aspic',
       description: 'The highest motion area on the fish. Densely woven with natural gelatin and firm muscular flakes, ideal for braising and chilled collagen jelly dishes.',
       extendedCuts: ['Grouper Tail Section', 'Salmon Tail Steak', 'Chilled Seasoned Fish Skin', 'Collagen Skin Aspic'],
-      recommendedCooking: ['Slow Braised Fish Tail in Soy Sauce', 'Taiwanese Chilled Garlic Fish Skin', 'Collagen Herb Broth'],
+      recommendedCooking: ['Slow Braised Fish Tail in Soy Sauce', 'Taiwanese Chilled Garlic Fish Skin', 'Collagen Herb Broth', 'Teriyaki-Glazed Fish Tail'],
       idealWine: ['Taiwan Gold Medal Beer', 'Dry Rosé', 'Junmai Sake']
     },
     'ja': {

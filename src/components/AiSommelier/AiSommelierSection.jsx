@@ -13,7 +13,7 @@ export default function AiSommelierSection({
   // BYOK State
   const [apiKey, setApiKey] = useState('');
   const [showKey, setShowKey] = useState(false);
-  const [saveToLocalStorage] = useState(true);
+  const [rememberKey, setRememberKey] = useState(false);
 
   // Form State
   const [adults, setAdults] = useState(2);
@@ -27,6 +27,7 @@ export default function AiSommelierSection({
   // Execution & Output State
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
+  const [guardrailWarning, setGuardrailWarning] = useState(false);
   const [recommendationResult, setRecommendationResult] = useState(null);
 
   // Load API Key from localStorage on mount
@@ -34,28 +35,40 @@ export default function AiSommelierSection({
     try {
       const savedKey = localStorage.getItem('fwf_openai_api_key');
       if (savedKey) {
-        queueMicrotask(() => setApiKey(savedKey));
+        queueMicrotask(() => {
+          setApiKey(savedKey);
+          setRememberKey(true);
+        });
       }
     } catch {
       // ignore storage access error
     }
   }, []);
 
-  // Save/Remove API Key
+  // Save/Remove API Key（僅在使用者勾選「記住」時寫入 localStorage）
+  const persistKey = (val, remember) => {
+    try {
+      if (remember && val) {
+        localStorage.setItem('fwf_openai_api_key', val);
+      } else {
+        localStorage.removeItem('fwf_openai_api_key');
+      }
+    } catch {}
+  };
+
   const handleKeyChange = (val) => {
     setApiKey(val);
-    if (saveToLocalStorage) {
-      try {
-        localStorage.setItem('fwf_openai_api_key', val);
-      } catch {}
-    }
+    persistKey(val, rememberKey);
+  };
+
+  const handleRememberChange = (checked) => {
+    setRememberKey(checked);
+    persistKey(apiKey, checked);
   };
 
   const handleClearKey = () => {
     setApiKey('');
-    try {
-      localStorage.removeItem('fwf_openai_api_key');
-    } catch {}
+    persistKey('', false);
   };
 
   // Apply Preset Scenario
@@ -80,6 +93,7 @@ export default function AiSommelierSection({
 
     setIsLoading(true);
     setRecommendationResult(null);
+    setGuardrailWarning(false);
 
     try {
       const payload = {
@@ -110,6 +124,7 @@ export default function AiSommelierSection({
       }
 
       setRecommendationResult(data.recommendation);
+      setGuardrailWarning(Boolean(data.guardrailWarning));
     } catch (err) {
       setErrorMsg(err.message || t.unknownError);
     } finally {
@@ -196,6 +211,16 @@ export default function AiSommelierSection({
               </button>
             )}
           </div>
+
+          <label className="flex items-center gap-2 text-xs text-charcoal-muted cursor-pointer w-fit">
+            <input
+              type="checkbox"
+              checked={rememberKey}
+              onChange={(e) => handleRememberChange(e.target.checked)}
+              className="accent-beef-burgundy"
+            />
+            <span>{t.saveKeyLabel}</span>
+          </label>
         </div>
 
         {/* 2. 一鍵帶入經典情境預設按鈕 */}
@@ -427,6 +452,12 @@ export default function AiSommelierSection({
         </form>
 
         {/* 4. 結構化 AI 建議結果卡片 */}
+        {recommendationResult && guardrailWarning && (
+          <div role="alert" className="rounded-xl border border-amber-400 bg-amber-50 text-amber-950 text-sm p-4">
+            {t.guardrailWarning}
+          </div>
+        )}
+
         {recommendationResult && (
           <AiReportViewer
             rawText={recommendationResult}

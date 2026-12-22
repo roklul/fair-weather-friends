@@ -160,6 +160,7 @@ function parseAiReport(rawText = '', currentLang = 'zh-TW') {
           : '✨ 侍酒師品味導言';
       currentSection = {
         rawTitle: introTitle,
+        isIntro: true,
         lines: [line]
       };
     }
@@ -182,6 +183,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   if (lower.includes('推薦') || lower.includes('部位') || lower.includes('火候') || lower.includes('cut') || lower.includes('cooking') || lower.includes('🍽')) {
     return {
       type: 'cuts',
+      title: currentLang === 'en' ? 'Recommended Cuts & Cooking' : currentLang === 'ja' ? 'おすすめ部位と火入れ' : '推薦菜單與部位火候',
       badge: currentLang === 'en' ? 'CUTS & CULINARY TECHNIQUE' : currentLang === 'ja' ? '推奨部位・火入れ技法' : '建議部位與烹調火候',
       icon: <UtensilsCrossed className="w-5 h-5 text-white" />,
       accentBorder: 'border-l-4 border-l-beef-burgundy',
@@ -195,6 +197,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   if (lower.includes('侍酒') || lower.includes('搭餐') || lower.includes('飲品') || lower.includes('酒') || lower.includes('pairing') || lower.includes('sommelier') || lower.includes('drink') || lower.includes('🥂')) {
     return {
       type: 'drinks',
+      title: currentLang === 'en' ? 'Sommelier Drink Pairing' : currentLang === 'ja' ? 'ソムリエのドリンクペアリング' : '侍酒師搭餐推薦',
       badge: currentLang === 'en' ? 'SOMMELIER PAIRING & MOCKTAIL' : currentLang === 'ja' ? 'ソムリエ厳選ペアリング' : '侍酒師嚴選搭餐調飲',
       icon: <Wine className="w-5 h-5 text-white" />,
       accentBorder: 'border-l-4 border-l-purple-800',
@@ -208,6 +211,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   if (lower.includes('科學') || lower.includes('原理') || lower.includes('science') || lower.includes('synergy') || lower.includes('flavor') || lower.includes('🔬')) {
     return {
       type: 'science',
+      title: currentLang === 'en' ? 'Flavor Synergy Science' : currentLang === 'ja' ? '風味シナジーの科学' : '風味科學原理',
       badge: currentLang === 'en' ? 'FLAVOR SCIENCE & EMULSIFICATION' : currentLang === 'ja' ? '風味の分子科学原理' : '風味協同與乳化科學',
       icon: <Sparkles className="w-5 h-5 text-teal-200" />,
       accentBorder: 'border-l-4 border-l-teal-800',
@@ -221,6 +225,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   if (lower.includes('禮儀') || lower.includes('提醒') || lower.includes('etiquette') || lower.includes('tips') || lower.includes('service') || lower.includes('💡')) {
     return {
       type: 'etiquette',
+      title: currentLang === 'en' ? 'Occasion Etiquette & Service Tips' : currentLang === 'ja' ? 'シーン別マナーとおもてなしのヒント' : '場合禮儀與聚餐小提醒',
       badge: currentLang === 'en' ? 'HOSPITALITY & SERVICE TIPS' : currentLang === 'ja' ? 'おもてなし・マナーの手引き' : '宴席款待與服務指南',
       icon: <Info className="w-5 h-5 text-white" />,
       accentBorder: 'border-l-4 border-l-amber-700',
@@ -233,6 +238,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   // 預設通用
   return {
     type: 'generic',
+    title: null,
     badge: 'SOMMELIER REPORT',
     icon: <Sparkles className="w-5 h-5 text-white" />,
     accentBorder: 'border-l-4 border-l-charcoal',
@@ -284,7 +290,7 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
                 ? 'Synthesized with Food Science & Sommelier Database'
                 : currentLang === 'ja'
                 ? '風味分子科学と公式部位データベースに基づいて生成'
-                : '依據風味協同科學與部位百科生成 · BYOK 端對端加密傳輸'}
+                : '依據風味協同科學與部位百科生成 · BYOK 自備金鑰'}
             </span>
           </div>
         </div>
@@ -347,7 +353,7 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
                     {meta.badge}
                   </span>
                   <h4 className="font-serif font-bold text-base sm:text-lg text-charcoal">
-                    {sec.rawTitle}
+                    {sec.isIntro ? sec.rawTitle : (meta.title || sec.rawTitle)}
                   </h4>
                 </div>
               </div>

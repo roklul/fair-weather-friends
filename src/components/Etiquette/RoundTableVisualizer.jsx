@@ -380,7 +380,7 @@ export default function RoundTableVisualizer({ data, currentLang = 'zh-TW' }) {
       <div className="bg-amber-50/70 border border-amber-300/80 rounded-2xl p-6 sm:p-8 mb-12">
         <h3 className="text-lg font-serif font-bold text-amber-950 mb-4 flex items-center gap-2">
           <span>🔄</span>
-          <span>旋轉桌（轉盤）使用 6 大優雅守則</span>
+          <span>{data.ui?.turntableTitle}</span>
         </h3>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
           {seating.turntableRules.map((rule, idx) => (
@@ -405,9 +405,9 @@ export default function RoundTableVisualizer({ data, currentLang = 'zh-TW' }) {
           <table className="w-full text-left text-sm border-collapse min-w-[600px]">
             <thead>
               <tr className="border-b-2 border-parchment-300 bg-parchment-200/70 font-serif text-charcoal">
-                <th className="py-3 px-4 font-bold text-xs uppercase w-[20%]">聚餐情境</th>
-                <th className="py-3 px-4 font-bold text-xs uppercase w-[25%] text-beef-burgundy">優先考量</th>
-                <th className="py-3 px-4 font-bold text-xs uppercase w-[55%] text-charcoal-muted">建議做法</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase w-[20%]">{data.ui?.thScenario}</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase w-[25%] text-beef-burgundy">{data.ui?.thPriority}</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase w-[55%] text-charcoal-muted">{data.ui?.thAction}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-parchment-200 font-sans">

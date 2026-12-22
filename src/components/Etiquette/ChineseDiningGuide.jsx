@@ -5,6 +5,7 @@ import { Sparkles } from '../Icons';
 
 export default function ChineseDiningGuide({ data }) {
   const { chineseFlow } = data;
+  const ui = data.ui || {};
 
   return (
     <section id="chinese-flow" className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full border-t border-parchment-300">
@@ -64,7 +65,7 @@ export default function ChineseDiningGuide({ data }) {
             </h3>
           </div>
           <p className="text-xs text-charcoal-muted">
-            民間傳統筷子禮儀蘊含對同桌者的尊重與民俗避諱，正式宴請不可不慎：
+            {ui.chopsticksIntro}
           </p>
         </div>
 
@@ -76,7 +77,7 @@ export default function ChineseDiningGuide({ data }) {
             >
               <div className="flex items-center justify-between gap-2 mb-2">
                 <span className="text-xs font-serif font-bold text-red-900 group-hover:text-red-700 transition-colors">
-                  🚫 禁忌 {idx + 1} · {taboo.name}
+                  🚫 {ui.tabooLabel} {idx + 1} · {taboo.name}
                 </span>
                 <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-red-100 text-red-800 font-semibold">
                   TABOO

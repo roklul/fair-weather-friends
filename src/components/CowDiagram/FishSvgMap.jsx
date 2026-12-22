@@ -34,8 +34,8 @@ export default function FishSvgMap({ selectedPrimalId, onSelectPrimal, currentLa
       figTitle: 'FIG. 03 — 台湾海鮮 魚体解剖図',
       figSub: '海鮮料理基準 部位分割システム',
       head: { main: '魚頭・兜', sub: 'コラーゲン・アラ汁' },
-      collar: { main: 'カマ・下巴', sub: '塩焼き・居酒屋' },
-      dorsal: { main: '背肉 (魚フィレ・ロイン)', sub: 'スズキ・サーモン・清蒸ムニエル' },
+      collar: { main: 'カマ (下あご)', sub: '塩焼き・居酒屋' },
+      dorsal: { main: '背肉 (魚フィレ・ロイン)', sub: 'スズキ・サーモン・蒸し物・ムニエル' },
       belly: { main: '腹肉 / 魚肚 (ハラス・大トロ)', sub: '大トロ・ハラス・濃厚な脂の旨味' },
       tail: { main: '尾肉・テール', sub: '甘辛煮付け・照り焼き' },
     }

@@ -49,6 +49,13 @@ export function LanguageProvider({ children, initialLang = 'zh-TW' }) {
 
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS['zh-TW'];
 
+  // 切換語言後同步網頁標題（首頁；子頁面沿用同一標題）
+  useEffect(() => {
+    if (typeof document !== 'undefined' && t.brandName && t.brandSubtitle) {
+      document.title = `${t.brandName} | ${t.brandSubtitle}`;
+    }
+  }, [t]);
+
   const languages = [
     { code: 'zh-TW', label: '繁體中文', flag: '🇹🇼' },
     { code: 'en', label: 'English', flag: '🇺🇸' },

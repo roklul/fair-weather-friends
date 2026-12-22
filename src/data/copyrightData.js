@@ -131,7 +131,7 @@ export const COPYRIGHT_DATA = {
   'ja': {
     badge: 'LEGAL & INTELLECTUAL PROPERTY',
     title: '著作権ポリシーおよび画像ライセンス安全基準',
-    subtitle: '酒肉朋友（Fair-Weather Friends）は独自開発と100%の知的財産権保護を徹底し、デジタル著作権コンプライアンスを遵守しています。',
+    subtitle: '酒肉友達（Fair-Weather Friends）は独自開発と100%の知的財産権保護を徹底し、デジタル著作権コンプライアンスを遵守しています。',
     summaryCards: [
       {
         icon: 'ShieldCheck',
@@ -178,7 +178,7 @@ export const COPYRIGHT_DATA = {
     terms: [
       {
         heading: '一、商標およびブランド権利',
-        content: '「酒肉朋友」「Fair-Weather Friends」の名称、ロゴおよびビジュアルアイデンティティは著作権および商標法により保護されています。'
+        content: '「酒肉友達」「Fair-Weather Friends」の名称、ロゴおよびビジュアルアイデンティティは著作権および商標法により保護されています。'
       },
       {
         heading: '二、教育・非営利目的での引用',

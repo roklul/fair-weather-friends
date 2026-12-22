@@ -48,7 +48,7 @@ export default function EtiquetteHero({ data, currentLang }) {
             {data.badge}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-parchment-200 border border-parchment-300 text-charcoal-muted text-xs font-semibold">
-            🛡️ 100% 原創向量圖表 · CC0 安全準則
+            {data.ui?.heroBadge}
           </span>
         </div>
 
@@ -93,7 +93,7 @@ export default function EtiquetteHero({ data, currentLang }) {
         <div className="mt-12 max-w-5xl mx-auto">
           <div className="text-xs font-bold uppercase tracking-wider text-charcoal-muted mb-3 text-center flex items-center justify-center gap-2">
             <Compass className="w-3.5 h-3.5" />
-            <span>章節快速直達導航（Quick Directory）：</span>
+            <span>{data.ui?.quickDirectory}</span>
           </div>
           <div className="flex flex-wrap items-center justify-center gap-2 sm:gap-2.5">
             {data.quickNav.map((nav) => (

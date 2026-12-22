@@ -2,6 +2,35 @@
 
 export const ETIQUETTE_DATA = {
   'zh-TW': {
+    ui: {
+      "spiritShared": "共享秩序",
+      "spiritCourse": "分道節奏",
+      "coreLabel": "核心精神：",
+      "chineseCore": "圓桌雖無絕對第一人，但以長幼尊卑、尊客優先與互動默契形成溫暖秩序。",
+      "westernCore": "個人餐位為基準，透過「由外至內」餐具順序與節奏分道上菜，保持高度優雅與整潔。",
+      "thAspect": "禮儀面向",
+      "thChinese": "🥢 中餐常見表現",
+      "thWestern": "🍴 西餐常見表現",
+      "thPurpose": "🎯 共同目的",
+      "chopsticksIntro": "民間傳統筷子禮儀蘊含對同桌者的尊重與民俗避諱，正式宴請不可不慎：",
+      "tabooLabel": "禁忌",
+      "cutleryIntro": "西餐中刀叉在盤中的擺放角度是與侍者溝通的國際無聲語言：",
+      "signalTags": [
+        "八字形",
+        "並列平行",
+        "十字交叉"
+      ],
+      "breadLabel": "麵包與調味提醒：",
+      "breadText": "麵包用手撕成一口大小抹奶油；傳遞調味品時，鹽與胡椒始終成對一起傳遞。",
+      "noResults": "查無相符的失禮行為關鍵字，請嘗試清除搜尋條件。",
+      "checklistProgress": "已完成 {done} / {total} 項 · {percent}%",
+      "heroBadge": "🛡️ 100% 原創向量圖表 · CC0 安全準則",
+      "quickDirectory": "章節快速直達導航：",
+      "turntableTitle": "旋轉桌（轉盤）使用 6 大優雅守則",
+      "thScenario": "聚餐情境",
+      "thPriority": "優先考量",
+      "thAction": "建議做法"
+    },
     isDemo: true,
     isPurchasable: false,
     advantagePrefix: '優勢',
@@ -513,6 +542,35 @@ export const ETIQUETTE_DATA = {
   },
 
   'en': {
+    ui: {
+      "spiritShared": "Shared Order",
+      "spiritCourse": "Course Pacing",
+      "coreLabel": "Core idea:",
+      "chineseCore": "A round table has no absolute head, yet seniority, guest-first courtesy and mutual cues create a warm sense of order.",
+      "westernCore": "Each person has an individual place; courses arrive in sequence and cutlery is used \"outside-in\" to keep the meal elegant and tidy.",
+      "thAspect": "Etiquette Aspect",
+      "thChinese": "🥢 Typical in Chinese Dining",
+      "thWestern": "🍴 Typical in Western Dining",
+      "thPurpose": "🎯 Shared Purpose",
+      "chopsticksIntro": "Traditional chopstick etiquette reflects respect for tablemates and folk taboos; take care at formal banquets:",
+      "tabooLabel": "Taboo",
+      "cutleryIntro": "In Western dining, how you place your cutlery on the plate is a silent, international language for the server:",
+      "signalTags": [
+        "Inverted V",
+        "Parallel",
+        "Crossed"
+      ],
+      "breadLabel": "Bread & seasoning:",
+      "breadText": "Tear bread into bite-size pieces by hand before buttering; always pass salt and pepper together as a pair.",
+      "noResults": "No matching faux pas found. Try clearing your search.",
+      "checklistProgress": "{done} / {total} completed · {percent}%",
+      "heroBadge": "🛡️ 100% original vector diagrams · CC0 safe",
+      "quickDirectory": "Quick Directory:",
+      "turntableTitle": "6 Graceful Rules for Using the Lazy Susan",
+      "thScenario": "Dining Scenario",
+      "thPriority": "Priority",
+      "thAction": "Recommended Action"
+    },
     isDemo: true,
     isPurchasable: false,
     advantagePrefix: 'Advantage',
@@ -888,6 +946,35 @@ export const ETIQUETTE_DATA = {
   },
 
   'ja': {
+    ui: {
+      "spiritShared": "共有の秩序",
+      "spiritCourse": "コースの進行",
+      "coreLabel": "核心：",
+      "chineseCore": "円卓に絶対的な上座はありませんが、年長者や客人を立てる心遣いと阿吽の呼吸が温かな秩序をつくります。",
+      "westernCore": "個人の席を基本に、外側から内側へカトラリーを使い、コースの流れに沿って上品で清潔な食事を保ちます。",
+      "thAspect": "マナーの観点",
+      "thChinese": "🥢 中華での一般的な作法",
+      "thWestern": "🍴 西洋での一般的な作法",
+      "thPurpose": "🎯 共通の目的",
+      "chopsticksIntro": "伝統的な箸のマナーには、同席者への敬意と民間のタブーが込められています。正式な席では特に注意しましょう。",
+      "tabooLabel": "タブー",
+      "cutleryIntro": "西洋料理では、皿の上のナイフとフォークの置き方がサービススタッフへの世界共通の無言のサインになります。",
+      "signalTags": [
+        "ハの字",
+        "並行",
+        "クロス"
+      ],
+      "breadLabel": "パンと調味料の注意：",
+      "breadText": "パンは手で一口大にちぎってバターを塗ります。塩と胡椒は必ずセットで渡します。",
+      "noResults": "該当する無作法が見つかりません。検索条件をクリアしてください。",
+      "checklistProgress": "{done} / {total} 項目完了 · {percent}%",
+      "heroBadge": "🛡️ 100%オリジナルのベクター図 · CC0準拠",
+      "quickDirectory": "章へのクイックナビ：",
+      "turntableTitle": "回転テーブル（ターンテーブル）6つの作法",
+      "thScenario": "会食シーン",
+      "thPriority": "優先事項",
+      "thAction": "おすすめの対応"
+    },
     isDemo: true,
     isPurchasable: false,
     advantagePrefix: 'メリット',

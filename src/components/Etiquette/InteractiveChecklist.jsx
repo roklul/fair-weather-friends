@@ -69,7 +69,7 @@ export default function InteractiveChecklist({ data }) {
                 {checklist.progressLabel}
               </span>
               <div className="text-lg font-bold text-charcoal font-serif">
-                已完成 {completedCount} / {allItemsCount} 項 · {percent}%
+                {(data.ui?.checklistProgress || '').replace('{done}', completedCount).replace('{total}', allItemsCount).replace('{percent}', percent)}
               </div>
             </div>
           </div>

@@ -75,12 +75,12 @@ export default function EtiquetteNavbar({ currentLang: propLang, onSelectLang: p
       startChecklist: 'Checklist',
     },
     'ja': {
-      brand: '酒肉朋友',
+      brand: '酒肉友達',
       tag: 'DINING ETIQUETTE',
       subtitle: '中華・西洋テーブルマナー完全ガイド',
       backToHome: '肉とワイン図鑑へ戻る',
       sections: [
-        { name: '文化差異', href: '#culture-diff' },
+        { name: '文化の違い', href: '#culture-diff' },
         { name: '中華の席順', href: '#chinese-seating' },
         { name: '西洋の配置', href: '#western-setting' },
         { name: '箸のタブー', href: '#chinese-flow' },

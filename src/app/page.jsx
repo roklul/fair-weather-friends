@@ -339,7 +339,7 @@ export default function HomePage() {
 
         {/* Tab 2: 選肉決策助手小工具 */}
         {activeGuideTab === 'wizard' && (
-          <div id="wizard" className="animate-fadeIn">
+          <div className="animate-fadeIn">
             <TasteWizard
               activeCategory={activeCategory}
               wizardData={currentData.wizard}
@@ -380,10 +380,14 @@ export default function HomePage() {
                 : `依據用餐人數、聚餐情境（商務/約會/朋友）、烹調火候與飲品偏好，即時產生融合四大報告維度（部位推薦、熟度參數、經典調酒/在地名酒、零酒精特調）的專業侍酒解析。`}
             </p>
             <div className="flex flex-wrap items-center gap-3 pt-2 text-xs text-amber-200/90 font-mono">
-              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🥩 推薦部位</span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🔥 火候溫控</span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🍸 調酒與名酒</span>
-              <span className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">🌱 0.0% 零酒精護欄</span>
+              {(currentLang === 'en'
+                ? ['🥩 Recommended Cuts', '🔥 Heat Control', '🍸 Cocktails & Spirits', '🌱 0.0% Zero-Proof Guardrail']
+                : currentLang === 'ja'
+                ? ['🥩 おすすめ部位', '🔥 火入れ温度管理', '🍸 カクテルと銘酒', '🌱 0.0% ノンアル保護']
+                : ['🥩 推薦部位', '🔥 火候溫控', '🍸 調酒與名酒', '🌱 0.0% 零酒精護欄']
+              ).map((chip) => (
+                <span key={chip} className="px-2.5 py-1 rounded-lg bg-white/10 border border-white/10">{chip}</span>
+              ))}
             </div>
           </div>
 

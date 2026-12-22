@@ -5,6 +5,7 @@ import { Sparkles, BookOpen } from '../Icons';
 
 export default function CultureComparison({ data }) {
   const { culture } = data;
+  const ui = data.ui || {};
 
   return (
     <section id="culture-diff" className="py-14 sm:py-18 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
@@ -44,7 +45,7 @@ export default function CultureComparison({ data }) {
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-beef-burgundy/10 text-beef-burgundy text-xs font-bold shrink-0">
-                共享秩序
+                {ui.spiritShared}
               </span>
             </div>
 
@@ -59,7 +60,7 @@ export default function CultureComparison({ data }) {
           </div>
 
           <div className="mt-6 pt-4 border-t border-parchment-200 bg-amber-50/50 -mx-6 -mb-6 p-4 rounded-b-2xl text-xs text-charcoal-muted">
-            💡 <strong>核心精神：</strong> 圓桌雖無絕對第一人，但以長幼尊卑、尊客優先與互動默契形成溫暖秩序。
+            💡 <strong>{ui.coreLabel}</strong> {ui.chineseCore}
           </div>
         </div>
 
@@ -81,7 +82,7 @@ export default function CultureComparison({ data }) {
                 </div>
               </div>
               <span className="px-2.5 py-1 rounded-full bg-emerald-800/10 text-emerald-800 text-xs font-bold shrink-0">
-                分道節奏
+                {ui.spiritCourse}
               </span>
             </div>
 
@@ -96,7 +97,7 @@ export default function CultureComparison({ data }) {
           </div>
 
           <div className="mt-6 pt-4 border-t border-parchment-200 bg-emerald-50/40 -mx-6 -mb-6 p-4 rounded-b-2xl text-xs text-charcoal-muted">
-            💡 <strong>核心精神：</strong> 個人餐位為基準，透過「由外至內」餐具順序與節奏分道上菜，保持高度優雅與整潔。
+            💡 <strong>{ui.coreLabel}</strong> {ui.westernCore}
           </div>
         </div>
 
@@ -115,10 +116,10 @@ export default function CultureComparison({ data }) {
           <table className="w-full text-left text-sm border-collapse min-w-[640px]">
             <thead>
               <tr className="border-b-2 border-parchment-300 bg-parchment-200/70 text-charcoal font-serif">
-                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[15%]">禮儀面向</th>
-                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[32%] text-beef-burgundy">🥢 中餐常見表現</th>
-                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[32%] text-emerald-800">🍴 西餐常見表現</th>
-                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[21%] text-charcoal-muted">🎯 共同目的</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[15%]">{ui.thAspect}</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[32%] text-beef-burgundy">{ui.thChinese}</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[32%] text-emerald-800">{ui.thWestern}</th>
+                <th className="py-3 px-4 font-bold text-xs uppercase tracking-wider w-[21%] text-charcoal-muted">{ui.thPurpose}</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-parchment-200 font-sans">

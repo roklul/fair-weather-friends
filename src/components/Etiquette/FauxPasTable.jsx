@@ -131,7 +131,7 @@ export default function FauxPasTable({ data, currentLang }) {
 
         {filteredList.length === 0 && (
           <div className="py-12 text-center text-charcoal-muted text-xs">
-            查無相符的失禮行為關鍵字，請嘗試清除搜尋條件。
+            {data.ui?.noResults}
           </div>
         )}
       </div>

@@ -47,7 +47,7 @@ export default function CowSvgMap({ selectedPrimalId, onSelectPrimal, currentLan
       round: { main: 'モモ・後腿', sub: 'ROUND (ウチモモ・シンタマ)' },
       brisket: { main: 'ブリスケット', sub: '肩バラ・前胸' },
       plate: { main: 'ショートプレート', sub: 'PLATE (牛バラ・カルビ)' },
-      flank: { main: 'フランク', sub: 'FLANK (ささみ・腹脇)' },
+      flank: { main: 'フランク', sub: 'FLANK (フランク・腹脇)' },
       shankFore: '前スネ',
       shankHind: '後スネ',
     }
