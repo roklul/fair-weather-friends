@@ -49,11 +49,20 @@ export function LanguageProvider({ children, initialLang = 'zh-TW' }) {
 
   const t = TRANSLATIONS[currentLang] || TRANSLATIONS['zh-TW'];
 
-  // 切換語言後同步網頁標題（首頁；子頁面沿用同一標題）
+  // 切換語言後同步網頁標題（首頁；子頁面沿用同一標題）。
+  // Next 16 / React 19 會在 hydration 後由 metadata 重寫 <title>，
+  // 因此監看 <head> 變動，被覆寫回預設中文時再套用目前語言的標題。
   useEffect(() => {
-    if (typeof document !== 'undefined' && t.brandName && t.brandSubtitle) {
-      document.title = `${t.brandName} | ${t.brandSubtitle}`;
-    }
+    if (typeof document === 'undefined' || !t.brandName || !t.brandSubtitle) return undefined;
+    const desired = `${t.brandName} | ${t.brandSubtitle}`;
+    const apply = () => {
+      if (document.title !== desired) document.title = desired;
+    };
+    apply();
+    if (typeof MutationObserver === 'undefined') return undefined;
+    const observer = new MutationObserver(apply);
+    observer.observe(document.head, { childList: true, subtree: true, characterData: true });
+    return () => observer.disconnect();
   }, [t]);
 
   const languages = [

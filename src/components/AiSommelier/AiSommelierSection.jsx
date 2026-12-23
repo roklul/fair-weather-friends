@@ -24,6 +24,16 @@ export default function AiSommelierSection({
   const [drinkPreference, setDrinkPreference] = useState('cocktail');
   const [customNote, setCustomNote] = useState('');
 
+  // 有未成年同行時強制 0.0% 零酒精（與伺服器端 requiresZeroProof 規則一致）
+  const minorsPresent = kids > 0;
+  const ZERO_PROOF_ID = 'mocktail';
+
+  const changeKids = (next) => {
+    const value = Math.max(0, next);
+    setKids(value);
+    if (value > 0) setDrinkPreference(ZERO_PROOF_ID);
+  };
+
   // Execution & Output State
   const [isLoading, setIsLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
@@ -75,7 +85,7 @@ export default function AiSommelierSection({
   const handleApplyPreset = (preset) => {
     setMeatCategory(preset.category);
     setCookingStyle(preset.cooking);
-    setDrinkPreference(preset.drink);
+    setDrinkPreference(minorsPresent ? ZERO_PROOF_ID : preset.drink);
     setOccasion(preset.occasion);
     setCustomNote(preset.text);
     setErrorMsg('');
@@ -285,7 +295,8 @@ export default function AiSommelierSection({
                 <div className="flex items-center gap-2 font-mono font-bold text-charcoal">
                   <button
                     type="button"
-                    onClick={() => setKids(Math.max(0, kids - 1))}
+                    onClick={() => changeKids(kids - 1)}
+                    aria-label={`- ${t.form.kidsLabel}`}
                     className="w-6 h-6 rounded bg-parchment-50 hover:bg-beef-burgundy hover:text-white transition-colors flex items-center justify-center text-xs border border-parchment-300 cursor-pointer"
                   >
                     -
@@ -293,7 +304,8 @@ export default function AiSommelierSection({
                   <span className="w-8 text-center">{kids}</span>
                   <button
                     type="button"
-                    onClick={() => setKids(kids + 1)}
+                    onClick={() => changeKids(kids + 1)}
+                    aria-label={`+ ${t.form.kidsLabel}`}
                     className="w-6 h-6 rounded bg-parchment-50 hover:bg-beef-burgundy hover:text-white transition-colors flex items-center justify-center text-xs border border-parchment-300 cursor-pointer"
                   >
                     +
@@ -384,15 +396,21 @@ export default function AiSommelierSection({
               🥂 5. {t.form.drinkTitle}
             </label>
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5">
-              {t.form.drinks.map((d) => (
+              {t.form.drinks.map((d) => {
+                const locked = minorsPresent && d.id !== ZERO_PROOF_ID;
+                return (
                 <button
                   key={d.id}
                   type="button"
+                  disabled={locked}
+                  aria-pressed={drinkPreference === d.id}
                   onClick={() => setDrinkPreference(d.id)}
-                  className={`p-3 rounded-xl text-left border transition-all cursor-pointer space-y-1 ${
-                    drinkPreference === d.id
-                      ? 'bg-purple-900 text-white border-purple-900 shadow-xs'
-                      : 'bg-parchment-100 text-charcoal border-parchment-300 hover:bg-parchment-200'
+                  className={`p-3 rounded-xl text-left border transition-all space-y-1 ${
+                    locked
+                      ? 'bg-parchment-100 text-charcoal border-parchment-300 opacity-40 cursor-not-allowed'
+                      : drinkPreference === d.id
+                      ? 'bg-purple-900 text-white border-purple-900 shadow-xs cursor-pointer'
+                      : 'bg-parchment-100 text-charcoal border-parchment-300 hover:bg-parchment-200 cursor-pointer'
                   }`}
                 >
                   <div className="font-bold text-xs">{d.label}</div>
@@ -400,8 +418,14 @@ export default function AiSommelierSection({
                     {d.desc}
                   </div>
                 </button>
-              ))}
+                );
+              })}
             </div>
+            {minorsPresent && (
+              <p role="status" className="text-xs text-purple-900 bg-purple-50 border border-purple-200 rounded-lg px-3 py-2">
+                {t.form.minorsZeroProofNotice}
+              </p>
+            )}
           </div>
 
           {/* 3.6 自訂自由提問與食材輸入框 */}

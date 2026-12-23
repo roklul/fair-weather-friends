@@ -59,7 +59,8 @@ export const AI_SOMMELIER_I18N = {
     form: {
       guestsTitle: '用餐人數與客群組成',
       adultsLabel: '位大人',
-      kidsLabel: '位小孩/不飲酒者',
+      kidsLabel: '位未成年（未滿 18 歲）',
+      minorsZeroProofNotice: '🧃 有未成年同行，飲品已自動切換為 100% 零酒精（0.0%）。不飲酒的成人請在第 6 項備註說明。',
       occasionTitle: '聚餐目的與氛圍',
       occasions: [
         { id: 'business', label: '👔 商務宴客', desc: '注重分道優雅、不易弄髒與正式禮儀' },
@@ -165,7 +166,8 @@ export const AI_SOMMELIER_I18N = {
     form: {
       guestsTitle: 'Guests & Party Size',
       adultsLabel: 'Adults',
-      kidsLabel: 'Kids / Non-drinkers',
+      kidsLabel: 'Minors (under 18)',
+      minorsZeroProofNotice: '🧃 Minors are present, so drinks are switched to 100% zero-proof (0.0% ABV). For adults who don\'t drink, add a note in item 6.',
       occasionTitle: 'Dining Occasion & Vibe',
       occasions: [
         { id: 'business', label: '👔 Business Dining', desc: 'Focus on elegance, clean eating & formal etiquette' },
@@ -271,7 +273,8 @@ export const AI_SOMMELIER_I18N = {
     form: {
       guestsTitle: 'ご利用人数・構成',
       adultsLabel: '名（大人）',
-      kidsLabel: '名（子供・お酒を飲まない方）',
+      kidsLabel: '名（未成年・18歳未満）',
+      minorsZeroProofNotice: '🧃 未成年の方が同席のため、お飲み物は 100% ノンアルコール（0.0%）に自動で切り替わりました。お酒を飲まない大人の方は、6 の備考欄にご記入ください。',
       occasionTitle: '利用目的・雰囲気',
       occasions: [
         { id: 'business', label: '👔 ビジネス会食・接待', desc: '取り分けやすさ、上品さ、マナー重視' },

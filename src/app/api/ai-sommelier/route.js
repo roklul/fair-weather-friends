@@ -87,7 +87,7 @@ Your job is to provide authoritative, sensory, and strictly scientifically groun
    - Rule 4: Dessert Sweetness (The drink must match or exceed dessert sweetness).
 
 5. **Alcohol-Free & Safe Drinking Guardrail**:
-   - If the user selected drink preference "mocktail" OR if children/non-drinkers are present and non-alcoholic is requested:
+   - If the user selected drink preference "mocktail" OR if any minors (under 18) are present:
      YOU MUST ONLY RECOMMEND 100% ALCOHOL-FREE VIRGIN MOCKTAILS (from the 5 Signature Zero-Proof list above, cold-brew sparkling tea, or artisan Shrub). ABSOLUTELY NO ALCOHOL!
 
 6. **Tone and Language**:
@@ -113,7 +113,7 @@ Your job is to provide authoritative, sensory, and strictly scientifically groun
 
     const userPrompt = `
 [Dining Scenario Request]:
-- Number of Guests: ${guests.adults} Adults, ${guests.kids} Kids / Non-drinkers
+- Number of Guests: ${guests.adults} Adults, ${guests.kids} Minors (under 18)
 - Occasion: ${occasion}
 - Primary Protein: ${meatCategory}
 - Cooking Method: ${cookingStyle}
