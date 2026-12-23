@@ -9,6 +9,7 @@ import {
   CheckCheck,
   RotateCcw
 } from '../Icons';
+import { splitInlineFormatting, parseAiReport, classifySection } from './aiReportParser';
 
 /**
  * 輔助組件：將包含 **粗體** 或 「引號」 的字串渲染為精美富文本 JSX
@@ -16,8 +17,7 @@ import {
 function FormattedInlineText({ text = '' }) {
   if (!text) return null;
 
-  // 切割 **粗體** 或 「引號」
-  const parts = text.split(/(\*[^*]+\*|「[^」]+」)/g);
+  const parts = splitInlineFormatting(text);
 
   return (
     <>
@@ -127,60 +127,12 @@ function SectionBody({ lines = [] }) {
 }
 
 /**
- * 將 AI Markdown 報告切分為結構化卡片
- */
-function parseAiReport(rawText = '', currentLang = 'zh-TW') {
-  if (!rawText) return [];
-
-  const lines = rawText.split('\n');
-  const sections = [];
-  let currentSection = null;
-
-  lines.forEach((line) => {
-    const trimmed = line.trim();
-    // 匹配 ### 或 ## 開頭之標題
-    if (trimmed.startsWith('###') || trimmed.startsWith('##')) {
-      if (currentSection) {
-        sections.push(currentSection);
-      }
-      const rawTitle = trimmed.replace(/^#+\s*/, '');
-      currentSection = {
-        rawTitle,
-        lines: []
-      };
-    } else if (currentSection) {
-      currentSection.lines.push(line);
-    } else if (trimmed) {
-      // 標題前若有前言，收錄為引言
-      const introTitle =
-        currentLang === 'en'
-          ? '✨ Sommelier Introduction'
-          : currentLang === 'ja'
-          ? '✨ ソムリエによる解説・導入'
-          : '✨ 侍酒師品味導言';
-      currentSection = {
-        rawTitle: introTitle,
-        isIntro: true,
-        lines: [line]
-      };
-    }
-  });
-
-  if (currentSection) {
-    sections.push(currentSection);
-  }
-
-  return sections;
-}
-
-/**
  * 依據標題內容判定卡片類別與視覺風格
  */
 function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
-  const lower = rawTitle.toLowerCase();
+  const type = classifySection(rawTitle);
 
-  // 1. 推薦菜單與部位火候
-  if (lower.includes('推薦') || lower.includes('部位') || lower.includes('火候') || lower.includes('cut') || lower.includes('cooking') || lower.includes('🍽')) {
+  if (type === 'cuts') {
     return {
       type: 'cuts',
       title: currentLang === 'en' ? 'Recommended Cuts & Cooking' : currentLang === 'ja' ? 'おすすめ部位と火入れ' : '推薦菜單與部位火候',
@@ -194,7 +146,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   }
 
   // 2. 侍酒師搭餐推薦
-  if (lower.includes('侍酒') || lower.includes('搭餐') || lower.includes('飲品') || lower.includes('酒') || lower.includes('pairing') || lower.includes('sommelier') || lower.includes('drink') || lower.includes('🥂')) {
+  if (type === 'drinks') {
     return {
       type: 'drinks',
       title: currentLang === 'en' ? 'Sommelier Drink Pairing' : currentLang === 'ja' ? 'ソムリエのドリンクペアリング' : '侍酒師搭餐推薦',
@@ -208,7 +160,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   }
 
   // 3. 風味科學原理
-  if (lower.includes('科學') || lower.includes('原理') || lower.includes('science') || lower.includes('synergy') || lower.includes('flavor') || lower.includes('🔬')) {
+  if (type === 'science') {
     return {
       type: 'science',
       title: currentLang === 'en' ? 'Flavor Synergy Science' : currentLang === 'ja' ? '風味シナジーの科学' : '風味科學原理',
@@ -222,7 +174,7 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   }
 
   // 4. 場合禮儀與聚餐小提醒
-  if (lower.includes('禮儀') || lower.includes('提醒') || lower.includes('etiquette') || lower.includes('tips') || lower.includes('service') || lower.includes('💡')) {
+  if (type === 'etiquette') {
     return {
       type: 'etiquette',
       title: currentLang === 'en' ? 'Occasion Etiquette & Service Tips' : currentLang === 'ja' ? 'シーン別マナーとおもてなしのヒント' : '場合禮儀與聚餐小提醒',
@@ -248,7 +200,26 @@ function getSectionMeta(rawTitle = '', currentLang = 'zh-TW') {
   };
 }
 
-export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', onReset }) {
+const SAMPLE_LABELS = {
+  'zh-TW': {
+    title: 'AI 侍酒師範例報告',
+    badge: '範例 · 未呼叫 AI',
+    subtitle: '預先撰寫的示範內容，不需要 API Key；實際報告會依您填寫的情境產生'
+  },
+  en: {
+    title: 'AI Sommelier Sample Report',
+    badge: 'Sample · No AI call',
+    subtitle: 'Pre-written demo content, no API key needed. A real report is generated from the scenario you fill in.'
+  },
+  ja: {
+    title: 'AI ソムリエ サンプルレポート',
+    badge: 'サンプル · AI 未使用',
+    subtitle: '事前に用意したデモ内容で、API Key は不要です。実際のレポートは入力したシーンに合わせて生成されます。'
+  }
+};
+
+export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', onReset, isSample = false }) {
+  const sampleLabels = isSample ? (SAMPLE_LABELS[currentLang] || SAMPLE_LABELS['zh-TW']) : null;
   const [copied, setCopied] = useState(false);
   const sections = parseAiReport(rawText, currentLang);
 
@@ -270,12 +241,17 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h3 className="font-serif font-bold text-xl sm:text-2xl text-charcoal">
-                {currentLang === 'en'
+                {sampleLabels ? sampleLabels.title : currentLang === 'en'
                   ? 'AI Sommelier Tasting Consultation'
                   : currentLang === 'ja'
                   ? 'AI ソムリエ専属アドバイスレポート'
                   : 'AI 侍酒師專屬建議報告'}
               </h3>
+              {sampleLabels ? (
+                <span className="inline-flex items-center gap-1 text-[11px] font-bold text-amber-900 bg-amber-100 border border-amber-300 px-2 py-0.5 rounded-full">
+                  {sampleLabels.badge}
+                </span>
+              ) : (
               <span className="inline-flex items-center gap-1 text-[11px] font-bold text-emerald-800 bg-emerald-100 border border-emerald-300 px-2 py-0.5 rounded-full">
                 <CheckCircle2 className="w-3 h-3" />
                 {currentLang === 'en'
@@ -284,9 +260,10 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
                   ? '科学的ガードレール検証済'
                   : '科學護欄驗證'}
               </span>
+              )}
             </div>
             <span className="text-xs text-charcoal-muted">
-              {currentLang === 'en'
+              {sampleLabels ? sampleLabels.subtitle : currentLang === 'en'
                 ? 'Synthesized with Food Science & Sommelier Database'
                 : currentLang === 'ja'
                 ? '風味分子科学と公式部位データベースに基づいて生成'
@@ -337,7 +314,7 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
       {/* 結構化 4 大專屬精緻卡片群 */}
       <div className="grid grid-cols-1 gap-5">
         {sections.map((sec, sIdx) => {
-          const meta = getSectionMeta(sec.rawTitle, currentLang);
+          const meta = getSectionMeta(sec.isIntro ? '' : sec.rawTitle, currentLang);
           return (
             <div
               key={sIdx}
@@ -371,7 +348,13 @@ export default function AiReportViewer({ rawText = '', currentLang = 'zh-TW', on
       <div className="pt-3 border-t border-parchment-300/80 flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-left text-[11px] text-charcoal-muted">
         <div className="flex items-center gap-1.5">
           <span>
-            {currentLang === 'en'
+            {sampleLabels
+              ? currentLang === 'en'
+                ? '🔞 Sample content · Demo purpose · Underage drinking prohibited'
+                : currentLang === 'ja'
+                ? '🔞 サンプル内容 · デモ展示用 · 20歳未満の飲酒は法律で禁止されています'
+                : '🔞 範例內容 · 受控展示用 · 未滿十八歲禁止飲酒'
+              : currentLang === 'en'
               ? '🔞 Generated by AI grounded in flavor science knowledge base · Demo purpose · Underage drinking prohibited'
               : currentLang === 'ja'
               ? '🔞 AI風味科学データベースに基づき生成 · デモ展示用 · 20歳未満の飲酒は法律で禁止されています'

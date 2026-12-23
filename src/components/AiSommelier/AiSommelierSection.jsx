@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Sparkles, AlertCircle, Key, Eye, EyeOff, RotateCcw, ArrowRight } from '../Icons';
 import { AI_SOMMELIER_I18N } from '../../data/aiSommelierI18n';
 import AiReportViewer from './AiReportViewer';
+import { getSampleReport } from '../../data/aiSampleReport';
 
 export default function AiSommelierSection({ 
   currentLang = 'zh-TW',
@@ -39,6 +40,20 @@ export default function AiSommelierSection({
   const [errorMsg, setErrorMsg] = useState('');
   const [guardrailWarning, setGuardrailWarning] = useState(false);
   const [recommendationResult, setRecommendationResult] = useState(null);
+  const [showSample, setShowSample] = useState(false);
+
+  // 範例報告：不需金鑰、不呼叫 API，展開後捲動到報告位置
+  useEffect(() => {
+    if (!showSample) return;
+    document.getElementById('ai-sample-report')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }, [showSample]);
+
+  const scrollToSectionTop = () => {
+    window.scrollTo({
+      top: document.getElementById('ai-sommelier')?.offsetTop - 80,
+      behavior: 'smooth'
+    });
+  };
 
   // Load API Key from localStorage on mount
   useEffect(() => {
@@ -102,6 +117,7 @@ export default function AiSommelierSection({
     }
 
     setIsLoading(true);
+    setShowSample(false);
     setRecommendationResult(null);
     setGuardrailWarning(false);
 
@@ -231,6 +247,20 @@ export default function AiSommelierSection({
             />
             <span>{t.saveKeyLabel}</span>
           </label>
+
+          <div className="flex flex-col sm:flex-row sm:items-center gap-2 pt-1 border-t border-parchment-200">
+            <button
+              type="button"
+              onClick={() => setShowSample((v) => !v)}
+              aria-expanded={showSample}
+              aria-controls="ai-sample-report"
+              className="mt-3 px-3.5 py-2 rounded-xl text-xs font-bold border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 transition-colors w-fit flex items-center gap-1.5 cursor-pointer"
+            >
+              <Sparkles className="w-3.5 h-3.5 text-amber-700" />
+              <span>{showSample ? t.sampleHideBtn : t.sampleBtn}</span>
+            </button>
+            <span className="text-[11px] text-charcoal-muted sm:mt-3">{t.sampleHint}</span>
+          </div>
         </div>
 
         {/* 2. 一鍵帶入經典情境預設按鈕 */}
@@ -482,16 +512,25 @@ export default function AiSommelierSection({
           </div>
         )}
 
+        {showSample && !recommendationResult && (
+          <div id="ai-sample-report" className="scroll-mt-24">
+            <AiReportViewer
+              rawText={getSampleReport(currentLang).markdown}
+              currentLang={currentLang}
+              isSample
+              onReset={() => {
+                setShowSample(false);
+                scrollToSectionTop();
+              }}
+            />
+          </div>
+        )}
+
         {recommendationResult && (
           <AiReportViewer
             rawText={recommendationResult}
             currentLang={currentLang}
-            onReset={() => {
-              window.scrollTo({
-                top: document.getElementById('ai-sommelier')?.offsetTop - 80,
-                behavior: 'smooth'
-              });
-            }}
+            onReset={scrollToSectionTop}
           />
         )}
       </div>
